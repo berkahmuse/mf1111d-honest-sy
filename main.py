@@ -74,7 +74,17 @@ def pick():
     return ranked[0][0]
 
 
+def explain():
+    for entry in sorted(CANDIDATES, key=score, reverse=True):
+        print(f"{score(entry):6.1f}  {entry[0]}")
+    for bench in BENCHMARKS:
+        print(f"{score(bench):6.1f}  [benchmark] {bench[0]}")
+
+
 def main():
+    import sys
+    if "--explain" in sys.argv:
+        explain()
     line = pick()
     assert "\n" not in line, "entry must be one line"
     assert 1 <= len(line) <= 280, f"gate: {len(line)} chars"
